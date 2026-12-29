@@ -7,16 +7,20 @@ public:
            mp[arr[i]]++;
         }
         ans=mp.size();
-        priority_queue<int,vector<int>,greater<int>>pq;
+        vector<int>freq(arr.size()+1,0);
         for(auto it:mp){
-            pq.push(it.second);
+            int f=it.second;
+            int element=it.first;
+            freq[f]++;
         }
-        while(k>0){
-            int freq=pq.top();
-            pq.pop();
-            k=k-freq;
-            if(k>=0) --ans;
+
+        for(int i=1;i<=freq.size()-1;i++){
+            if(freq[i]==0) continue;
+            int d=k/i;
+            if(d>0) ans=ans-min(d,freq[i]);
+            k=k-(i*min(d,freq[i]));
         }
+
         return ans;
 
 
